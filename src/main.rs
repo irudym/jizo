@@ -1,4 +1,4 @@
-use crate::procs::{list, list_by_user};
+use crate::procs::list_by_user;
 
 mod codesign;
 mod config;

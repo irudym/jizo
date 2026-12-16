@@ -5,7 +5,6 @@
 //! self-signed certificate or an ad-hoc signature.
 use std::{
     collections::HashMap,
-    fs::File,
     os::unix::fs::MetadataExt,
     path::Path,
     process::{Command, Stdio},
@@ -109,11 +108,11 @@ pub fn inspect(path: &Path) -> SigInfo {
     if satisfies(path, "anchor apple") {
         info.apple_platform = true;
         info.verified = true;
-    } else if let Some(t) = info.team_id.clone() {
-        if valid_team(&t) {
-            let req = format!("anchor apple generic and certificate leaf[subject.OU] = \"{t}\"");
-            info.verified = satisfies(path, &req);
-        }
+    } else if let Some(t) = info.team_id.clone()
+        && valid_team(&t)
+    {
+        let req = format!("anchor apple generic and certificate leaf[subject.OU] = \"{t}\"");
+        info.verified = satisfies(path, &req);
     }
 
     info

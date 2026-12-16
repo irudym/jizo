@@ -1,7 +1,4 @@
 //! Pure allow/deny decision. No I/O, fully unit-tested.
-
-use std::fmt::format;
-
 use crate::{
     codesign::SigInfo,
     config::{Action, Config, Kind, Rule},
@@ -145,8 +142,6 @@ mod tests {
         let c = Config::default();
         let finder = "/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder";
         assert!(decide(&c, finder, &apple("com.apple.finder"), 0).is_allow());
-        let term = "/System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal";
-
         let term = "/System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal";
         assert!(!decide(&c, term, &apple("com.apple.Terminal"), 0).is_allow());
         assert!(!decide(&c, "/usr/bin/osascript", &apple("com.apple.osascript"), 0).is_allow());

@@ -2,6 +2,7 @@ use crate::procs::list_by_user;
 
 mod codesign;
 mod config;
+mod eventlog;
 mod policy;
 mod procs;
 

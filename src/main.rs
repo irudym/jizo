@@ -1,8 +1,4 @@
-use std::path::Path;
-
 use anyhow::Result;
-
-use crate::{codesign::inspect, procs::list_by_user};
 
 mod codesign;
 mod config;

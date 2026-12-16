@@ -69,6 +69,7 @@ pub fn parse_display(out: &str) -> (Option<String>, Option<String>) {
 fn satisfies(path: &Path, requirements: &str) -> bool {
     let cmd = Command::new(CODESIGN)
         .arg("--verify")
+        .arg("--no-strict")
         .arg(format!("-R={requirements}"))
         .arg(path)
         .stdout(Stdio::null())

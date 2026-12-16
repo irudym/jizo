@@ -35,7 +35,7 @@ pub fn state_path() -> PathBuf {
 }
 
 pub fn events_path() -> PathBuf {
-    log_dir().join("events.json1")
+    log_dir().join("events.jsonl")
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

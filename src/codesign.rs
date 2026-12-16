@@ -13,7 +13,7 @@ use std::{
 use serde::{Deserialize, Serialize};
 
 /// Absolute path: never rely on $PATH when running as root
-const CODESIGN: &str = "usr/bin/codesign";
+const CODESIGN: &str = "/usr/bin/codesign";
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct SigInfo {
@@ -67,16 +67,16 @@ pub fn parse_display(out: &str) -> (Option<String>, Option<String>) {
 
 /// True if the file's signature is valid AND satisfies the requirement expression.
 fn satisfies(path: &Path, requirements: &str) -> bool {
-    Command::new(CODESIGN)
+    let cmd = Command::new(CODESIGN)
         .arg("--verify")
-        .arg("-R=")
-        .arg(requirements) // passed as one argument: no shell, no injection
+        .arg(format!("-R={requirements}"))
         .arg(path)
         .stdout(Stdio::null())
         .stderr(Stdio::null())
         .status()
         .map(|s| s.success())
-        .unwrap_or(false) // could not run codesign -> not verified (fail safe)
+        .unwrap_or(false); // could not run codesign -> not verified (fail safe)
+    cmd
 }
 
 /// Team IDs are exactly 10 alphanumeric characters. Checking this before putting the
@@ -95,6 +95,7 @@ pub fn inspect(path: &Path) -> SigInfo {
         Ok(o) => o,
         Err(_) => return SigInfo::default(),
     };
+
     let (signing_id, team_id) = parse_display(&String::from_utf8_lossy(&out.stderr));
     if signing_id.is_none() {
         return SigInfo::default();

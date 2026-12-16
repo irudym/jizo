@@ -1,18 +1,23 @@
-use crate::procs::list_by_user;
+use std::path::Path;
+
+use anyhow::Result;
+
+use crate::{codesign::inspect, procs::list_by_user};
 
 mod codesign;
 mod config;
+mod daemon;
 mod eventlog;
 mod policy;
 mod procs;
 
 #[allow(dead_code)]
 
-fn main() {
-    let user = &std::env::var("USER").unwrap();
-    println!("List for {user}");
-    let list = list_by_user(user);
-    for p in list {
-        println!("{:>6} {}", p.pid, p.path);
-    }
+fn main() -> Result<()> {
+    let cfg = config::Config {
+        users: vec!["mischa".into()],
+        ..Default::default()
+    };
+    cfg.save(&config::config_path())?;
+    daemon::run()
 }

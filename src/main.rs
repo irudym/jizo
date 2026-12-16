@@ -4,6 +4,7 @@ mod codesign;
 mod config;
 mod daemon;
 mod eventlog;
+mod install;
 mod policy;
 mod procs;
 

@@ -2,6 +2,7 @@
 use anyhow::{Context, Result};
 use serde::{Deserialize, Serialize};
 use std::{
+    fmt::Display,
     fs,
     io::Write,
     os::unix::fs::{OpenOptionsExt, PermissionsExt},
@@ -41,10 +42,19 @@ pub fn events_path() -> PathBuf {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Mode {
-    /// Log what would e blocked, kill nothing, always start here.
+    /// Log what would be blocked, kill nothing, always start here.
     Audit,
     /// Kill processes that are not allowed
     Enforce,
+}
+
+impl Mode {
+    pub fn to_string(&self) -> String {
+        match self {
+            Mode::Audit => "Audit".to_string(),
+            Mode::Enforce => "Enforce".to_string(),
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -52,6 +62,15 @@ pub enum Mode {
 pub enum Action {
     Allow,
     Deny,
+}
+
+impl Action {
+    pub fn to_string(&self) -> String {
+        match self {
+            Action::Allow => "allow".to_string(),
+            Action::Deny => "deny".to_string(),
+        }
+    }
 }
 
 /// How a rule identifies a program. `clap::ValueEnum`lest the CLI accept

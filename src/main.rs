@@ -36,6 +36,8 @@ enum Cmd {
         #[arg(long)]
         force: bool,
     },
+    /// Show config file content
+    Config,
     /// Install the binary to /usr/local/bin and start the launchd daemon.
     Install,
     /// Stop the daemon and remove binary and launchd plist (policy and logs are kept).
@@ -264,11 +266,8 @@ fn build_rule(action: Action, a: &RuleArgs, expires: Option<u64>) -> Result<Rule
 }
 
 fn print_rule(i: usize, r: &Rule) {
-    let act = if r.action == Action::Allow {
-        "allow"
-    } else {
-        "deny"
-    };
+    let act = &r.action.to_string();
+
     let kind = match r.kind {
         Kind::TeamId => "team-id   ",
         Kind::SigningId => "signing-id",
@@ -561,6 +560,25 @@ supreme compassion. He is known for his many statues in Japan."
                 println!("\nReview, then run single commands above, or `sudo jizo learn -- apply` to add all")
             }
 
+            Ok(())
+        }
+        Cmd::Config => {
+            let cfg = load()?;
+            println!(
+                "enabled:               {}",
+                if cfg.enabled { "YES" } else { "NO" }
+            );
+            println!("mode:                  {}", cfg.mode.to_string());
+            println!("polls in ms:           {}", cfg.poll_ms);
+            println!(
+                "allow apple platform:  {}",
+                if cfg.allow_apple_platform { "YES" } else { "NO" }
+            );
+            println!("users:                 [{}]", cfg.users.join(", "));
+            println!("Rules:                 {}", cfg.rules.len());
+            for (i, r) in cfg.rules.iter().enumerate() {
+                print_rule(i + 1, r);
+            }
             Ok(())
         }
     }

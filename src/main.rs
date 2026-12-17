@@ -36,7 +36,7 @@ enum Cmd {
         #[arg(long)]
         force: bool,
     },
-    /// Show config file content
+    /// Show the current configuration
     Config,
     /// Install the binary to /usr/local/bin and start the launchd daemon.
     Install,

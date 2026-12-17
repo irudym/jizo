@@ -2,7 +2,6 @@
 use anyhow::{Context, Result};
 use serde::{Deserialize, Serialize};
 use std::{
-    fmt::Display,
     fs,
     io::Write,
     os::unix::fs::{OpenOptionsExt, PermissionsExt},
@@ -139,7 +138,7 @@ pub struct Config {
 }
 
 impl Default for Config {
-    /// a safe startong point: audit mode, any deny rules for Apple tools that can run
+    /// a safe starting point: audit mode, any deny rules for Apple tools that can run
     /// arbitrary code (they would otherwise be allowed as "Apple platform" binaries)
     fn default() -> Self {
         let rule = |action, kind, v: &str, c: &str| Rule {

@@ -199,6 +199,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "clap",
+ "rustix",
  "serde",
  "serde_json",
  "sysinfo",

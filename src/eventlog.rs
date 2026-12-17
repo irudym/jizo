@@ -1,5 +1,5 @@
 //! Append-only JSON-lines event log of blocked / would-block launches.
-use std::io::{BufRead, BufReader, Read, Write};
+use std::io::{BufRead, BufReader, Write};
 use std::os::unix::fs::OpenOptionsExt;
 use std::{
     fs::{self, OpenOptions},
@@ -8,8 +8,6 @@ use std::{
 
 use anyhow::Result;
 use serde::{Deserialize, Serialize};
-
-use crate::config::Action;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Event {

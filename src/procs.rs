@@ -78,6 +78,7 @@ pub fn list() -> Vec<ProcInfo> {
         .collect()
 }
 
+#[allow(dead_code)]
 pub fn list_by_user(name: &str) -> Vec<ProcInfo> {
     match uid_for_user(name) {
         Some(ruid) => list().into_iter().filter(|p| p.ruid == ruid).collect(),
